@@ -34,7 +34,7 @@ export async function repostFromVK() {
 
     const result = media.length ? [media[0]] : []; // на время пока API поддерживет только одно вложение
 
-    await sendMessageToMax(message, result);
+    await sendMessageToMax(message, result, post.id);
 
     if (post.id > maxProcessedId) {
       maxProcessedId = post.id;
