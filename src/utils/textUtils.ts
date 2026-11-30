@@ -1,3 +1,4 @@
+import config from "../config";
 import { VKPost, VKAttachment } from "../core/types";
 
 export function buildMessage(post: VKPost): string {
@@ -7,6 +8,10 @@ export function buildMessage(post: VKPost): string {
     const repost = post.copy_history[0];
     const link = `https://vk.com/wall${repost.from_id}_${repost.id}`;
     text += `\n\n REPOST ↓ ${link}\n\n ${repost.text}`
+  }
+
+  if (text.length > config.MAXIMUM_MESSAGE_LENGTH) {
+    text = text.slice(0, config.MAXIMUM_MESSAGE_LENGTH - 3) + '...';
   }
 
   return text;

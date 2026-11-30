@@ -21,4 +21,6 @@ export default {
 
   WHITELIST: JSON.parse(process.env.VAR_WHITELIST || "[]"),
   BLACKLIST: JSON.parse(process.env.VAR_BLACKLIST || "[]"),
+
+  MAXIMUM_MESSAGE_LENGTH: Number(process.env.MAXIMUM_MESSAGE_LENGTH) || 4000,
 };
